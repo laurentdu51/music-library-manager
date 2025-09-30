@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  music-manager:
+    build: .
+    container_name: music-manager
+    ports:
+      - "5000:5000"
+    volumes:
+      # ⚠️ MODIFIER CE CHEMIN vers votre bibliothèque musicale
+      - /path/to/your/music:/music
+      - ./data:/app/data
+    environment:
+      - MUSIC_PATH=/music
+      - FLASK_ENV=production
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/api/stats"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
